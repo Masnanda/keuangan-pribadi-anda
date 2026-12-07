@@ -1,0 +1,81 @@
+<section id="tab-portfolio" class="tab-panel space-y-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Kolom Kiri (4/12): Form Tambah Aset & Chart Lingkaran Portofolio -->
+    <div class="lg:col-span-4 space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
+        <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-3 mb-4">
+          ➕ Tambah Aset / Investasi
+        </h2>
+        <form id="addAssetForm" class="space-y-3.5">
+          <div>
+            <label for="newAssetName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nama Aset / Investasi</label>
+            <input id="newAssetName" type="text" required placeholder="Contoh: 📈 Reksadana Pasar Uang" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label for="newAssetValue" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nilai / Harga Total (Rp)</label>
+            <input id="newAssetValue" type="number" min="0" step="any" required placeholder="10000000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label for="newAssetPaid" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Cicil / Terbayar (Rp)</label>
+            <input id="newAssetPaid" type="number" min="0" step="any" required placeholder="10000000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Jika aset sudah lunas, samakan nilai <strong>Cicil / Terbayar</strong> dengan <strong>Nilai / Harga Total</strong>.
+          </p>
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+            Simpan ke Portofolio
+          </button>
+        </form>
+      </div>
+
+      <!-- Chart Lingkaran (Doughnut Chart) Portofolio Investasi & Aset -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-base font-extrabold text-slate-900">🍩 Chart Lingkaran Portofolio</h3>
+          <p class="text-xs text-slate-500">Proporsi alokasi setiap instrumen investasi &amp; aset dari total nilai portofolio</p>
+        </div>
+        <div class="relative w-full max-w-[260px] h-[260px] mx-auto">
+          <canvas id="portfolioDoughnutChart" aria-label="Chart lingkaran alokasi portofolio investasi dan aset"></canvas>
+        </div>
+        <div id="portfolioChartLegend" class="space-y-2 border-t border-slate-100 pt-3 text-xs">
+          <!-- Legenda nominal & persentase aset diisi dinamis lewat JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan (8/12): Tabel Portofolio Investasi & Aset -->
+    <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6 space-y-4 h-fit">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-3.5">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Portofolio Investasi &amp; Aset</h2>
+          <p class="text-xs text-slate-500">Pantau nilai aset, progres cicilan/pelunasan, serta gunakan tombol Edit atau Hapus pada kolom Aksi</p>
+        </div>
+        <span id="portfolioTotalBadge" class="text-xs font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl shrink-0">
+          Total Nilai: Rp 0
+        </span>
+      </div>
+
+      <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-600 font-bold">
+            <tr>
+              <th class="py-3 px-3.5">Asset</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">Nilai / Harga (Rp)</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">Cicil / Terbayar (Rp)</th>
+              <th class="py-3 px-3 text-right whitespace-nowrap">Sisa (Rp)</th>
+              <th class="py-3 px-3 min-w-[130px]">Persen</th>
+              <th class="py-3 px-3 text-center">Status</th>
+              <th class="py-3 px-3.5 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioTableBody" class="divide-y divide-slate-100">
+            <!-- Diisi dinamis lewat JS -->
+          </tbody>
+          <tfoot id="portfolioTableFoot" class="bg-slate-900 text-white font-extrabold">
+            <!-- Baris Total Portofolio -->
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

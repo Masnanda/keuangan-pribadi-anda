@@ -1,0 +1,133 @@
+<!-- Modal Konfirmasi Kustom (Pengganti window.confirm) -->
+<div id="confirmModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+  <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+    <div class="flex items-start gap-3">
+      <div id="confirmIcon" class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+      <div>
+        <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Konfirmasi Tindakan</h3>
+        <p id="confirmMessage" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2">
+      <button id="confirmCancelBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium text-sm transition cursor-pointer">
+        Batal
+      </button>
+      <button id="confirmOkBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition cursor-pointer">
+        Lanjutkan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Edit Transaksi Cash Flow -->
+<div id="editCashFlowModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4">
+  <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <h3 class="text-lg font-bold text-slate-900">Edit Transaksi Arus Kas</h3>
+      <button id="closeEditCfBtn" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
+    </div>
+    <form id="editCashFlowForm" class="space-y-4">
+      <input type="hidden" id="editCfId" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="editCfDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tanggal</label>
+          <input id="editCfDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="editCfType" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Tipe</label>
+          <select id="editCfType" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+            <option value="Pemasukan">Pemasukan</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="editCfCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Kategori</label>
+        <select id="editCfCategory" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          <!-- Diisi dinamis berdasarkan tipe -->
+        </select>
+      </div>
+      <div>
+        <label for="editCfDesc" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Deskripsi</label>
+        <input id="editCfDesc" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div>
+        <label for="editCfAmount" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Jumlah (Rp)</label>
+        <input id="editCfAmount" type="number" min="1" step="any" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelEditCfBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium cursor-pointer">Batal</button>
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Edit Target / Anggaran Bulanan -->
+<div id="editBudgetModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4">
+  <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <h3 id="editBudgetModalTitle" class="text-lg font-bold text-slate-900">Edit Target / Anggaran</h3>
+      <button id="closeEditBudgetBtn" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
+    </div>
+    <form id="editBudgetForm" class="space-y-4">
+      <input type="hidden" id="editBudgetType" />
+      <input type="hidden" id="editBudgetId" />
+      <div>
+        <label for="editBudgetLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nama Pos Anggaran / Pendapatan</label>
+        <input id="editBudgetLabel" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div>
+        <label for="editBudgetCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Kategori Acuan</label>
+        <select id="editBudgetCategory" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          <!-- Diisi dinamis sesuai tipe -->
+        </select>
+      </div>
+      <div>
+        <label for="editBudgetAmount" id="editBudgetAmountLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nominal Target / Anggaran (Rp)</label>
+        <input id="editBudgetAmount" type="number" min="0" step="any" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelEditBudgetBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium cursor-pointer">Batal</button>
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold cursor-pointer">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Edit Portofolio Investasi & Aset -->
+<div id="editAssetModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 p-4">
+  <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <h3 class="text-lg font-bold text-slate-900">Edit Aset &amp; Investasi</h3>
+      <button id="closeEditAssetBtn" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
+    </div>
+    <form id="editAssetForm" class="space-y-4">
+      <input type="hidden" id="editAssetId" />
+      <div>
+        <label for="editAssetName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nama Aset / Investasi</label>
+        <input id="editAssetName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="editAssetValue" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nilai / Harga Total (Rp)</label>
+          <input id="editAssetValue" type="number" min="0" step="any" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="editAssetPaid" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Cicil / Terbayar (Rp)</label>
+          <input id="editAssetPaid" type="number" min="0" step="any" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+        <span class="text-slate-600 font-medium">Klik cepat pelunasan:</span>
+        <button id="markAssetPaidOffBtn" type="button" class="font-bold text-emerald-700 hover:underline cursor-pointer">
+          Samakan Terbayar = Nilai Total (Lunas)
+        </button>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelEditAssetBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium cursor-pointer">Batal</button>
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>

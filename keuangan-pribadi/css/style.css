@@ -1,0 +1,14 @@
+/* Font utama aplikasi */
+body,
+button,
+input,
+select,
+textarea,
+table {
+  font-family: var(--font-sans);
+}
+
+/* Memastikan angka rupiah & persentase memiliki lebar digit seragam */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
